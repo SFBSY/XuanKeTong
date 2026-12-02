@@ -80,7 +80,7 @@ const steps = [
   flex: 1;
   height: 2px;
   margin: 0 16px;
-  background: linear-gradient(90deg, #c7d2fe, var(--border));
+  background: linear-gradient(90deg, #d9c6f4, var(--border));
   border-radius: 2px;
 }
 

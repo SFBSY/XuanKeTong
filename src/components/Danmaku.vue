@@ -6,9 +6,6 @@ const messages = [
   '要想学分高，学长来支招',
 ]
 
-// top 为垂直轨道位置(%)，duration 为飘过时长(s)，delay 为负的动画延迟(s)
-// 负延迟让页面加载时弹幕已均匀分布，而非从右侧空屏开始
-// 每条弹幕独占一条轨道，top 间隔约 13%，保证互不重叠
 const items = [
   { text: messages[0], top: 4, duration: 18, delay: -2, tone: 'primary' },
   { text: messages[1], top: 17, duration: 22, delay: -9 },
@@ -55,7 +52,7 @@ const items = [
   font-weight: 500;
   line-height: 1.25;
   color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.62);
+  background: rgba(237, 242, 251, 0.85);
   border: 1px solid rgba(226, 232, 240, 0.9);
   border-radius: 999px;
   box-shadow: var(--shadow-sm);

@@ -1,6 +1,7 @@
 <script setup>
-import { reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { login } from '../stores/auth.js'
 
 const router = useRouter()
 
@@ -15,6 +16,8 @@ const errors = reactive({
   password: '',
 })
 
+const loginError = ref('')
+
 function validate() {
   errors.account = form.account.trim() ? '' : '请输入学号或邮箱'
   errors.password = form.password ? '' : '请输入密码'
@@ -23,8 +26,12 @@ function validate() {
 
 function handleLogin() {
   if (!validate()) return
-  // 无后端，先做前端校验，通过后跳转首页
-  router.push('/')
+  // 无后端，使用写死的演示账号（学号 1 / 密码 1）校验
+  if (login(form.account, form.password)) {
+    router.push('/')
+  } else {
+    loginError.value = '学号或密码错误'
+  }
 }
 </script>
 
@@ -45,6 +52,10 @@ function handleLogin() {
       <h1 class="auth-title">欢迎回来</h1>
       <p class="auth-subtitle">登录你的账号，继续选课之旅</p>
 
+      <div class="demo-hint">
+        演示账号：学号 <strong>1</strong>，密码 <strong>1</strong>
+      </div>
+
       <form @submit.prevent="handleLogin" novalidate>
         <div class="field">
           <label for="account">学号 / 邮箱</label>
@@ -54,7 +65,7 @@ function handleLogin() {
             type="text"
             placeholder="请输入学号或邮箱"
             autocomplete="username"
-            @input="errors.account = ''"
+            @input="errors.account = ''; loginError = ''"
           />
           <p v-if="errors.account" class="field-error">{{ errors.account }}</p>
         </div>
@@ -67,7 +78,7 @@ function handleLogin() {
             type="password"
             placeholder="请输入密码"
             autocomplete="current-password"
-            @input="errors.password = ''"
+            @input="errors.password = ''; loginError = ''"
           />
           <p v-if="errors.password" class="field-error">{{ errors.password }}</p>
         </div>
@@ -81,6 +92,7 @@ function handleLogin() {
         </div>
 
         <button type="submit" class="auth-submit">登录</button>
+        <p v-if="loginError" class="login-error">{{ loginError }}</p>
       </form>
 
       <p class="auth-switch">还没有账号？<RouterLink to="/register">立即注册</RouterLink></p>
@@ -114,7 +126,7 @@ function handleLogin() {
   width: 100%;
   max-width: 400px;
   padding: 40px 36px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
@@ -161,6 +173,17 @@ function handleLogin() {
   margin-bottom: 28px;
 }
 
+.demo-hint {
+  margin: -12px 0 22px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--primary-700);
+  background: var(--primary-soft);
+  border: 1px solid #d9c6f4;
+  border-radius: 10px;
+  text-align: center;
+}
+
 .field {
   margin-bottom: 18px;
 }
@@ -177,7 +200,7 @@ function handleLogin() {
   padding: 12px 14px;
   font-size: 15px;
   color: var(--text);
-  background: #fff;
+  background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: 12px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -197,6 +220,13 @@ function handleLogin() {
   margin-top: 6px;
   font-size: 13px;
   color: #e11d48;
+}
+
+.login-error {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #e11d48;
+  text-align: center;
 }
 
 .field-row {

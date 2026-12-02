@@ -47,7 +47,7 @@ const loopCourses = computed(() => [...courses, ...courses])
 .hot-panel {
   width: 100%;
   padding: 24px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -75,8 +75,8 @@ const loopCourses = computed(() => [...courses, ...courses])
   padding: 5px 12px;
   font-size: 13px;
   font-weight: 700;
-  color: #d97706;
-  background: #fffbeb;
+  color: #b7791f;
+  background: #fef3c7;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -113,7 +113,7 @@ const loopCourses = computed(() => [...courses, ...courses])
   margin-bottom: 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
   flex-shrink: 0;
 }
 
@@ -141,7 +141,7 @@ const loopCourses = computed(() => [...courses, ...courses])
   gap: 5px;
   font-size: 15px;
   font-weight: 800;
-  color: #f59e0b;
+  color: #f0a500;
   white-space: nowrap;
 }
 

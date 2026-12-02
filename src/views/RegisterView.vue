@@ -106,7 +106,7 @@ function handleRegister() {
   width: 100%;
   max-width: 400px;
   padding: 40px 36px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
@@ -174,7 +174,7 @@ function handleRegister() {
   padding: 12px 14px;
   font-size: 15px;
   color: var(--text);
-  background: #fff;
+  background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: 12px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;

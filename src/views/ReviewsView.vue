@@ -11,6 +11,16 @@ const reviews = [
   { id: 3, courseId: 2, author: '佛系选课人', rating: 5, term: '2025 春季', time: '2025-06-22', content: '考试比较常规，平时实验认真做基本稳过。老师答疑很耐心，不嫌问题多。', tags: ['答疑耐心'], likes: 56 },
   { id: 4, courseId: 1, author: '小白逆袭', rating: 5, term: '2025 秋季', time: '2025-12-25', content: '零基础也能跟上，老师手把手教，期末做个爬虫小项目很有成就感。', tags: ['零基础友好', '给分高'], likes: 210 },
   { id: 5, courseId: 1, author: '转码路上', rating: 4, term: '2025 秋季', time: '2025-12-02', content: '内容偏基础，想进阶的要自己加餐。但作为入门课非常值，强烈推荐给想学编程的同学。', tags: ['入门友好'], likes: 95 },
+  { id: 64, courseId: 1, author: '编程启蒙', rating: 5, term: '2025 秋季', time: '2025-12-26', content: '零基础学 Python 的最佳选择，李老师从变量、循环一路讲到函数，节奏特别照顾新手。期末爬虫项目很有意思，能做出自己的小工具，特别有成就感。', tags: ['零基础友好', '有成就感'], likes: 156 },
+  { id: 65, courseId: 1, author: '数据人', rating: 5, term: '2025 秋季', time: '2025-12-08', content: '虽然是通识课，但 pandas、matplotlib 都会教，做数据分析入门完全够用。老师还会推荐不少优质学习资源，超值。', tags: ['实用', '干货'], likes: 98 },
+  { id: 66, courseId: 1, author: '给分观察员', rating: 5, term: '2025 春季', time: '2025-06-25', content: '给分是真厚道，实验报告认真写、期末项目正常做基本 90+。想刷绩点的同学千万别错过。', tags: ['给分高', '绩点友好'], likes: 143 },
+  { id: 67, courseId: 1, author: '摸鱼大户', rating: 4, term: '2025 春季', time: '2025-06-20', content: '作业不多，一周一个小练习，认真做半小时就搞定。内容偏基础，想深入的话还是得自己再多学点。', tags: ['作业少', '轻松'], likes: 67 },
+  { id: 68, courseId: 1, author: '小白鼠', rating: 5, term: '2025 秋季', time: '2025-12-21', content: '第一次接触编程就选的这门课，老师讲得很细，不懂的提问都会耐心回答。期末能自己写出个爬虫，太开心了。', tags: ['答疑耐心', '入门友好'], likes: 88 },
+  { id: 69, courseId: 1, author: '复试党', rating: 4, term: '2025 秋季', time: '2025-11-29', content: '为考研复试补的 Python，基础语法覆盖挺全，就是进阶内容少了点，需要自己额外去学。', tags: ['打基础'], likes: 42 },
+  { id: 70, courseId: 1, author: '自动化打工人', rating: 5, term: '2025 秋季', time: '2025-12-23', content: '学完直接给部门写了个自动处理表格的脚本，实用到飞起。强烈建议所有专业的同学都来上一门。', tags: ['实用', '强烈推荐'], likes: 201 },
+  { id: 71, courseId: 1, author: '跨专业', rating: 5, term: '2025 春季', time: '2025-06-29', content: '文科生表示完全跟得上，李老师用生活化的例子讲概念，抽象的东西一下子变直观了。', tags: ['通俗易懂'], likes: 74 },
+  { id: 72, courseId: 1, author: '卷王本王', rating: 4, term: '2025 秋季', time: '2025-12-17', content: '课堂内容对得起学分，就是小组项目要主动沟通，遇到划水队友会有点烦。整体还是推荐。', tags: ['项目'], likes: 36 },
+  { id: 73, courseId: 1, author: '复习ing', rating: 5, term: '2025 秋季', time: '2025-12-29', content: '期末开卷加项目，压力不大。平时跟着敲代码，期末基本稳过，整体体验很好。', tags: ['给分友好', '体验好'], likes: 59 },
   { id: 6, courseId: 6, author: '矩阵没毛病', rating: 4, term: '2025 秋季', time: '2025-11-28', content: '孙老师逻辑清晰，板书漂亮。就是节奏有点快，走神就跟不上。', tags: ['逻辑清晰', '节奏快'], likes: 64 },
   { id: 7, courseId: 6, author: '期末求过', rating: 3, term: '2025 春季', time: '2025-06-15', content: '内容不难但考试有点绕，平时作业一定要自己做，别指望考前突击。', tags: ['考试有难度'], likes: 38 },
   { id: 8, courseId: 9, author: '极限求生', rating: 3, term: '2025 秋季', time: '2025-12-20', content: '公认的硬课，郑老师讲得很细但进度快，一定要多做课后题。', tags: ['硬课', '要多练'], likes: 120 },
@@ -281,7 +291,7 @@ function submitReview() {
     radial-gradient(880px 540px at 0% 10%, rgba(99, 102, 241, 0.22), transparent 62%),
     radial-gradient(760px 480px at 105% 42%, rgba(245, 158, 11, 0.16), transparent 62%),
     radial-gradient(700px 460px at 32% 100%, rgba(168, 85, 247, 0.18), transparent 62%),
-    linear-gradient(180deg, #eef2ff 0%, #f5f3ff 32%, var(--bg) 100%);
+    linear-gradient(180deg, #f3e8ff 0%, var(--bg) 100%);
 }
 
 /* 头图 */
@@ -295,7 +305,7 @@ function submitReview() {
 .hero-deco {
   position: absolute; inset: 0;
   background:
-    radial-gradient(520px 320px at 8% -10%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(520px 320px at 8% -10%, rgba(139, 92, 246, 0.14), transparent 60%),
     radial-gradient(560px 360px at 95% 0%, rgba(168, 85, 247, 0.12), transparent 60%);
   pointer-events: none;
 }
@@ -310,7 +320,7 @@ function submitReview() {
 /* 选择器 */
 .selector-card {
   padding: 22px 24px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -327,7 +337,7 @@ function submitReview() {
   font-weight: 600;
   font-family: inherit;
   color: var(--text);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
   outline: none;
@@ -336,16 +346,16 @@ function submitReview() {
 .course-select:focus { border-color: var(--primary); }
 .course-meta { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text-muted); flex-wrap: wrap; }
 .cat-badge { padding: 4px 11px; font-size: 12px; font-weight: 700; border-radius: 999px; }
-.cat-badge.cat-公共必修 { color: #4f46e5; background: #eef2ff; }
-.cat-badge.cat-专业必修 { color: #7c3aed; background: #f5f3ff; }
+.cat-badge.cat-公共必修 { color: #7c3aed; background: #f3e8ff; }
+.cat-badge.cat-专业必修 { color: #7c3aed; background: #f3e8ff; }
 .cat-badge.cat-通识选修 { color: #059669; background: #ecfdf5; }
-.cat-badge.cat-专业选修 { color: #d97706; background: #fffbeb; }
+.cat-badge.cat-专业选修 { color: #b7791f; background: #fef3c7; }
 
 /* 写评价 */
 .composer {
   padding: 24px;
-  background: #fff;
-  border: 1px solid #c7d2fe;
+  background: var(--surface);
+  border: 1px solid #d9c6f4;
   border-radius: var(--radius-lg);
   margin-bottom: 24px;
 }
@@ -353,7 +363,7 @@ function submitReview() {
 .rating-input { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .rating-label { font-size: 14px; color: var(--text-muted); }
 .star-btn { color: #e2e8f0; transition: color 0.1s ease, transform 0.1s ease; }
-.star-btn.on { color: #f59e0b; }
+.star-btn.on { color: #f0a500; }
 .star-btn:hover { transform: scale(1.1); }
 .star-btn svg { width: 26px; height: 26px; }
 .composer-textarea {
@@ -375,7 +385,7 @@ function submitReview() {
 
 .summary-card {
   padding: 24px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -385,7 +395,7 @@ function submitReview() {
 .summary-score { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
 .big-score { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; color: var(--primary-700); line-height: 1; }
 .summary-total { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
-.stars { display: flex; gap: 2px; color: #f59e0b; }
+.stars { display: flex; gap: 2px; color: #f0a500; }
 .stars svg { width: 20px; height: 20px; }
 .stars.small svg { width: 15px; height: 15px; }
 .dist-list { display: flex; flex-direction: column; gap: 8px; }
@@ -398,15 +408,15 @@ function submitReview() {
 /* 列表 */
 .list-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
 .rating-filters { display: flex; gap: 6px; flex-wrap: wrap; }
-.filter-chip { padding: 6px 14px; font-size: 13px; font-weight: 600; color: var(--text-muted); background: #fff; border: 1px solid var(--border); border-radius: 999px; transition: all 0.15s ease; }
-.filter-chip:hover { color: var(--primary); border-color: #c7d2fe; }
+.filter-chip { padding: 6px 14px; font-size: 13px; font-weight: 600; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; transition: all 0.15s ease; }
+.filter-chip:hover { color: var(--primary); border-color: #d9c6f4; }
 .filter-chip.active { color: #fff; background: var(--gradient); border-color: transparent; }
 .sort-box { display: flex; align-items: center; gap: 8px; }
 .sort-box label { font-size: 13px; color: var(--text-muted); }
 .sort-box select { padding: 7px 12px; font-size: 13px; font-weight: 600; font-family: inherit; color: var(--text); border: 1px solid var(--border); border-radius: 8px; outline: none; cursor: pointer; }
 
 .review-list { display: flex; flex-direction: column; gap: 16px; }
-.review-card { padding: 20px 22px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); }
+.review-card { padding: 20px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .review-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .author { display: flex; align-items: center; gap: 10px; }
 .avatar { display: grid; place-items: center; width: 38px; height: 38px; font-size: 15px; font-weight: 700; color: #fff; background: var(--gradient); border-radius: 50%; }
@@ -420,7 +430,7 @@ function submitReview() {
 .like-btn svg { width: 15px; height: 15px; }
 .like-btn:hover { color: var(--primary); }
 
-.empty-state { text-align: center; padding: 48px 24px; background: #fff; border: 1px dashed var(--border); border-radius: var(--radius); }
+.empty-state { text-align: center; padding: 48px 24px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }
 .empty-state h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
 .empty-state p { font-size: 14px; color: var(--text-muted); }
 

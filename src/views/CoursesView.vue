@@ -154,10 +154,8 @@ function loadMore() {
 <style scoped>
 .courses-page {
   background:
-    radial-gradient(880px 540px at 100% 12%, rgba(99, 102, 241, 0.22), transparent 62%),
-    radial-gradient(760px 480px at -6% 46%, rgba(168, 85, 247, 0.18), transparent 62%),
-    radial-gradient(700px 460px at 52% 100%, rgba(245, 158, 11, 0.15), transparent 62%),
-    linear-gradient(180deg, #eef2ff 0%, #f5f3ff 32%, var(--bg) 100%);
+    linear-gradient(rgba(252, 250, 255, 0.72), rgba(246, 240, 251, 0.86)),
+    url('../picture/1.jpg') center / cover no-repeat;
 }
 
 /* 页面头图 */
@@ -165,7 +163,7 @@ function loadMore() {
   position: relative;
   overflow: hidden;
   padding: 32px 0 32px;
-  background: var(--gradient-soft);
+  background: transparent;
   border-bottom: 1px solid var(--border);
 }
 
@@ -173,7 +171,7 @@ function loadMore() {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(520px 320px at 8% -10%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(520px 320px at 8% -10%, rgba(139, 92, 246, 0.14), transparent 60%),
     radial-gradient(560px 360px at 95% 0%, rgba(168, 85, 247, 0.12), transparent 60%);
   pointer-events: none;
 }
@@ -230,7 +228,7 @@ function loadMore() {
   gap: 12px;
   padding: 0 18px;
   height: 54px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
@@ -283,7 +281,7 @@ function loadMore() {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-muted);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 999px;
   transition: all 0.15s ease;
@@ -291,7 +289,7 @@ function loadMore() {
 
 .cat-tab:hover {
   color: var(--primary);
-  border-color: #c7d2fe;
+  border-color: #d9c6f4;
 }
 
 .cat-tab.active {
@@ -319,7 +317,7 @@ function loadMore() {
   font-weight: 600;
   font-family: inherit;
   color: var(--text);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
   outline: none;
@@ -386,7 +384,7 @@ function loadMore() {
   grid-column: 1 / -1;
   text-align: center;
   padding: 72px 24px;
-  background: #fff;
+  background: var(--surface);
   border: 1px dashed var(--border);
   border-radius: var(--radius-lg);
 }
@@ -445,7 +443,7 @@ function loadMore() {
 .btn-outline {
   color: var(--text);
   border: 1.5px solid var(--border);
-  background: #fff;
+  background: var(--surface);
 }
 
 .btn-outline:hover {

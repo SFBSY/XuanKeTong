@@ -57,7 +57,7 @@ const features = [
 .card {
   display: block;
   padding: 32px 28px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -83,11 +83,11 @@ const features = [
   height: 26px;
 }
 
-.card-icon.indigo { background: #eef2ff; color: #4f46e5; }
-.card-icon.violet { background: #f5f3ff; color: #7c3aed; }
+.card-icon.indigo { background: #f3e8ff; color: #7c3aed; }
+.card-icon.violet { background: #f3e8ff; color: #7c3aed; }
 .card-icon.sky    { background: #f0f9ff; color: #0284c7; }
 .card-icon.emerald{ background: #ecfdf5; color: #059669; }
-.card-icon.amber  { background: #fffbeb; color: #d97706; }
+.card-icon.amber  { background: #fef3c7; color: #b7791f; }
 .card-icon.rose   { background: #fff1f2; color: #e11d48; }
 
 .card-title {

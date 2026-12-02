@@ -88,7 +88,7 @@ function formatNum(n) {
   align-items: center;
   gap: 20px;
   padding: 18px 24px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: inherit;
@@ -113,7 +113,7 @@ function formatNum(n) {
 .course-item:hover {
   transform: translateX(4px);
   box-shadow: var(--shadow-md);
-  border-color: #c7d2fe;
+  border-color: #d9c6f4;
 }
 
 .course-item:hover::before {
@@ -145,10 +145,10 @@ function formatNum(n) {
   white-space: nowrap;
 }
 
-.cat-badge.cat-public   { color: #4f46e5; background: #eef2ff; }
-.cat-badge.cat-major    { color: #7c3aed; background: #f5f3ff; }
+.cat-badge.cat-public   { color: #7c3aed; background: #f3e8ff; }
+.cat-badge.cat-major    { color: #7c3aed; background: #f3e8ff; }
 .cat-badge.cat-general  { color: #059669; background: #ecfdf5; }
-.cat-badge.cat-elective { color: #d97706; background: #fffbeb; }
+.cat-badge.cat-elective { color: #b7791f; background: #fef3c7; }
 
 .item-name {
   font-size: 17px;
@@ -215,13 +215,13 @@ function formatNum(n) {
 .stat.rating {
   font-size: 17px;
   font-weight: 800;
-  color: #f59e0b;
+  color: #f0a500;
 }
 
 .stat.rating svg {
   width: 16px;
   height: 16px;
-  color: #f59e0b;
+  color: #f0a500;
 }
 
 /* 右侧动作 */

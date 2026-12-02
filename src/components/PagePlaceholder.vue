@@ -28,7 +28,7 @@ defineProps({
   background:
     radial-gradient(880px 540px at 100% 10%, rgba(99, 102, 241, 0.20), transparent 62%),
     radial-gradient(760px 480px at 0% 62%, rgba(168, 85, 247, 0.16), transparent 62%),
-    linear-gradient(180deg, #eef2ff 0%, #f5f3ff 32%, var(--bg) 100%);
+    linear-gradient(180deg, #f3e8ff 0%, var(--bg) 100%);
 }
 
 .placeholder-box {

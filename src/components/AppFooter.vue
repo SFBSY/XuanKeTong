@@ -70,7 +70,7 @@ const columns = [
 <style scoped>
 .footer {
   padding: 64px 0 32px;
-  background: #fff;
+  background: #f1e9f8;
   border-top: 1px solid var(--border);
 }
 

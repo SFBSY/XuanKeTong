@@ -2,17 +2,16 @@
 import { ref, computed } from 'vue'
 import { courses } from '../data/courses.js'
 import CourseListItem from '../components/CourseListItem.vue'
+import AbilityRadar from '../components/AbilityRadar.vue'
 
-const majorOptions = ['计算机科学与技术', '软件工程', '电子信息工程', '工商管理', '英语']
-const gradeOptions = ['大一', '大二', '大三', '大四']
-
-const interests = [
-  { id: 'ai', label: '人工智能', emoji: '🤖' },
-  { id: 'backend', label: '后端开发', emoji: '🛠️' },
-  { id: 'frontend', label: '前端开发', emoji: '🎨' },
-  { id: 'data', label: '数据科学', emoji: '📊' },
-  { id: 'product', label: '产品设计', emoji: '💡' },
-  { id: 'academic', label: '学术深造', emoji: '📚' },
+// 六维能力画像（数值为演示数据，可随意调整）
+const dimensions = [
+  { id: 'ai', label: '人工智能', value: 68 },
+  { id: 'backend', label: '后端开发', value: 55 },
+  { id: 'frontend', label: '前端开发', value: 92 },
+  { id: 'data', label: '数据科学', value: 60 },
+  { id: 'product', label: '产品设计', value: 74 },
+  { id: 'academic', label: '学术深造', value: 46 },
 ]
 
 const recMap = {
@@ -24,9 +23,7 @@ const recMap = {
   academic: { courses: [9, 6, 14, 2, 24, 20], steps: ['夯实数学与理论基础', '深入核心专业课', '参与导师科研课题', '准备保研/考研与论文'] },
 }
 
-const major = ref('计算机科学与技术')
-const grade = ref('大二')
-const selected = ref('ai')
+const selected = ref('frontend')
 
 function selectInterest(id) {
   selected.value = id
@@ -43,10 +40,10 @@ const recommendedCredits = computed(() =>
 )
 
 const roadmap = computed(() => {
-  const interest = interests.find((i) => i.id === selected.value)
+  const dim = dimensions.find((d) => d.id === selected.value)
   return recMap[selected.value].steps.map((text) => ({
     text,
-    interest: interest?.label || '',
+    interest: dim?.label || '',
   }))
 })
 </script>
@@ -75,74 +72,54 @@ const roadmap = computed(() => {
               <circle cx="12" cy="8" r="4" />
               <path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2" />
             </svg>
-            你的画像
+            个人画像
           </h3>
-          <div class="profile-row">
-            <div class="field">
-              <label for="major">专业</label>
-              <select id="major" v-model="major">
-                <option v-for="m in majorOptions" :key="m" :value="m">{{ m }}</option>
-              </select>
+
+          <div class="profile-body">
+            <!-- 六维能力画像（左） -->
+            <div class="profile-radar">
+              <div class="radar-head">
+                <span class="radar-title">六维能力画像</span>
+                <span class="radar-hint">点击维度查看推荐</span>
+              </div>
+              <AbilityRadar :dimensions="dimensions" :selected-id="selected" @select="selectInterest" />
             </div>
-            <div class="field">
-              <label for="grade">年级</label>
-              <select id="grade" v-model="grade">
-                <option v-for="g in gradeOptions" :key="g" :value="g">{{ g }}</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label class="field-label">兴趣方向</label>
-            <div class="interest-chips">
-              <button
-                v-for="it in interests"
-                :key="it.id"
-                class="interest-chip"
-                :class="{ active: selected === it.id }"
-                @click="selectInterest(it.id)"
-              >
-                <span class="emoji">{{ it.emoji }}</span>
-                {{ it.label }}
-              </button>
+
+            <!-- 发展路径建议（右） -->
+            <div class="roadmap-panel">
+              <h3 class="roadmap-title">发展路径建议</h3>
+              <p class="roadmap-sub">按推荐顺序循序渐进，逐步达成目标。</p>
+              <ol v-if="roadmap.length" class="timeline">
+                <li v-for="(s, i) in roadmap" :key="s.text" class="timeline-item">
+                  <span class="timeline-dot">{{ i + 1 }}</span>
+                  <div class="timeline-body">
+                    <p class="timeline-text">{{ s.text }}</p>
+                    <span v-if="s.interest" class="timeline-tag">{{ s.interest }}</span>
+                  </div>
+                </li>
+              </ol>
+              <div v-else class="empty-mini">请先选择兴趣方向</div>
             </div>
           </div>
         </div>
 
-        <div class="content-grid">
-          <!-- 推荐课程 -->
-          <div class="rec-main">
-            <div class="rec-head">
-              <h3 class="rec-title">为你推荐</h3>
-              <span class="rec-summary">共 {{ recommendedCourses.length }} 门 · 合计 {{ recommendedCredits }} 学分</span>
-            </div>
+        <!-- 推荐课程 -->
+        <div class="rec-main">
+          <div class="rec-head">
+            <h3 class="rec-title">为你推荐</h3>
+            <span class="rec-summary">共 {{ recommendedCourses.length }} 门 · 合计 {{ recommendedCredits }} 学分</span>
+          </div>
 
-            <div v-if="recommendedCourses.length" class="rec-list">
-              <div v-for="c in recommendedCourses" :key="c.id" class="rec-row">
-                <CourseListItem :course="c" />
-              </div>
-            </div>
-
-            <div v-else class="empty-state">
-              <h3>先选择兴趣方向</h3>
-              <p>在上方选择你感兴趣的方向，我们会为你推荐合适的课程。</p>
+          <div v-if="recommendedCourses.length" class="rec-list">
+            <div v-for="c in recommendedCourses" :key="c.id" class="rec-row">
+              <CourseListItem :course="c" />
             </div>
           </div>
 
-          <!-- 发展路径 -->
-          <aside class="roadmap-card">
-            <h3 class="roadmap-title">发展路径建议</h3>
-            <p class="roadmap-sub">按推荐顺序循序渐进，逐步达成目标。</p>
-            <ol v-if="roadmap.length" class="timeline">
-              <li v-for="(s, i) in roadmap" :key="s.text" class="timeline-item">
-                <span class="timeline-dot">{{ i + 1 }}</span>
-                <div class="timeline-body">
-                  <p class="timeline-text">{{ s.text }}</p>
-                  <span v-if="s.interest" class="timeline-tag">{{ s.interest }}</span>
-                </div>
-              </li>
-            </ol>
-            <div v-else class="empty-mini">请先选择兴趣方向</div>
-          </aside>
+          <div v-else class="empty-state">
+            <h3>先选择兴趣方向</h3>
+            <p>在上方选择你感兴趣的方向，我们会为你推荐合适的课程。</p>
+          </div>
         </div>
       </div>
     </section>
@@ -152,20 +129,18 @@ const roadmap = computed(() => {
 <style scoped>
 .dev-page {
   background:
-    radial-gradient(880px 540px at 0% 10%, rgba(99, 102, 241, 0.22), transparent 62%),
-    radial-gradient(760px 480px at 105% 42%, rgba(245, 158, 11, 0.16), transparent 62%),
-    radial-gradient(700px 460px at 40% 100%, rgba(168, 85, 247, 0.18), transparent 62%),
-    linear-gradient(180deg, #eef2ff 0%, #f5f3ff 32%, var(--bg) 100%);
+    linear-gradient(rgba(255, 255, 255, 0.4), rgba(246, 240, 251, 0.54)),
+    url('../picture/3.jpg') center / cover no-repeat;
 }
 
 .page-hero {
   position: relative; overflow: hidden; padding: 32px 0 32px;
-  background: var(--gradient-soft); border-bottom: 1px solid var(--border);
+  background: transparent; border-bottom: 1px solid var(--border);
 }
 .hero-deco {
   position: absolute; inset: 0;
   background:
-    radial-gradient(520px 320px at 8% -10%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(520px 320px at 8% -10%, rgba(139, 92, 246, 0.14), transparent 60%),
     radial-gradient(560px 360px at 95% 0%, rgba(168, 85, 247, 0.12), transparent 60%);
   pointer-events: none;
 }
@@ -177,28 +152,22 @@ const roadmap = computed(() => {
 
 .body-section { padding-top: 40px; }
 
-.profile-card { padding: 24px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+.profile-card {
+  padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-bottom: 24px;
+}
 .profile-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; margin-bottom: 18px; }
-.profile-title svg { width: 20px; height: 20px; color: var(--primary); }
-.profile-row { display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field label, .field-label { font-size: 13px; color: var(--text-muted); }
-.field select {
-  min-width: 200px; padding: 10px 14px; font-size: 14px; font-family: inherit; font-weight: 600;
-  color: var(--text); border: 1px solid var(--border); border-radius: 10px; outline: none; cursor: pointer;
-}
-.field select:focus { border-color: var(--primary); }
-.interest-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-.interest-chip {
-  display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; font-size: 14px; font-weight: 600;
-  color: var(--text-muted); background: #fff; border: 1px solid var(--border); border-radius: 999px;
-  transition: all 0.15s ease;
-}
-.interest-chip .emoji { font-size: 16px; }
-.interest-chip:hover { color: var(--primary); border-color: #c7d2fe; }
-.interest-chip.active { color: #fff; background: var(--gradient); border-color: transparent; box-shadow: var(--shadow-md); }
+.profile-title svg { width: 20px; height: 20px; color: var(--primary); flex-shrink: 0; }
 
-.content-grid { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
+.profile-body { display: flex; align-items: stretch; gap: 32px; }
+
+/* 六维雷达图（左侧，占据剩余空间并居中） */
+.profile-radar { flex: 1; min-width: 0; }
+.radar-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 auto 8px; max-width: 420px; }
+.radar-title { font-size: 14px; font-weight: 700; }
+.radar-hint { font-size: 12px; color: var(--text-faint); }
+
+/* 发展路径建议（最右端，固定宽度） */
+.roadmap-panel { flex-shrink: 0; width: 320px; border-left: 1px solid var(--border); padding-left: 32px; }
 .rec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
 .rec-title { font-size: 18px; font-weight: 700; }
 .rec-summary { font-size: 13px; color: var(--text-muted); }
@@ -229,8 +198,7 @@ const roadmap = computed(() => {
   }
 }
 
-.roadmap-card { padding: 24px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); position: sticky; top: 88px; }
-.roadmap-title { font-size: 18px; font-weight: 700; }
+.roadmap-title { font-size: 16px; font-weight: 700; }
 .roadmap-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; margin-top: 4px; }
 .timeline { list-style: none; display: flex; flex-direction: column; gap: 0; }
 .timeline-item { position: relative; display: flex; gap: 14px; padding-bottom: 22px; }
@@ -242,16 +210,14 @@ const roadmap = computed(() => {
 .timeline-text { font-size: 14px; font-weight: 600; line-height: 1.5; }
 .timeline-tag { align-self: flex-start; padding: 2px 8px; font-size: 12px; color: var(--primary); background: var(--primary-soft); border-radius: 999px; }
 
-.empty-state { text-align: center; padding: 60px 24px; background: #fff; border: 1px dashed var(--border); border-radius: var(--radius); }
+.empty-state { text-align: center; padding: 60px 24px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }
 .empty-state h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
 .empty-state p { font-size: 14px; color: var(--text-muted); }
 .empty-mini { font-size: 14px; color: var(--text-muted); text-align: center; padding: 20px 0; }
 
-@media (max-width: 900px) {
-  .content-grid { grid-template-columns: 1fr; }
-  .roadmap-card { position: static; }
-}
-@media (max-width: 560px) {
-  .field select { width: 100%; }
+@media (max-width: 720px) {
+  .profile-body { flex-direction: column; align-items: stretch; }
+  .profile-radar { flex: none; width: 100%; }
+  .roadmap-panel { flex: none; width: 100%; border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 24px; }
 }
 </style>

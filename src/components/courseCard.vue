@@ -51,7 +51,7 @@ import Danmaku from './Danmaku.vue'
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(600px 400px at 12% -10%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(600px 400px at 12% -10%, rgba(139, 92, 246, 0.14), transparent 60%),
     radial-gradient(700px 500px at 95% 10%, rgba(168, 85, 247, 0.12), transparent 60%);
   pointer-events: none;
 }
@@ -83,7 +83,7 @@ import Danmaku from './Danmaku.vue'
   font-weight: 600;
   color: var(--primary-700);
   background: var(--primary-soft);
-  border: 1px solid #e0e7ff;
+  border: 1px solid #e3d9f7;
   border-radius: 999px;
   margin-bottom: 24px;
 }
@@ -93,7 +93,7 @@ import Danmaku from './Danmaku.vue'
   height: 7px;
   border-radius: 50%;
   background: var(--primary);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
 }
 
 .hero-title {
@@ -153,7 +153,7 @@ import Danmaku from './Danmaku.vue'
 .btn-outline {
   color: var(--text);
   border: 1.5px solid var(--border);
-  background: #fff;
+  background: var(--surface);
 }
 
 .btn-outline:hover {

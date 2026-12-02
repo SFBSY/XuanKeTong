@@ -93,7 +93,7 @@
 
 .btn-light {
   color: var(--primary-700);
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 

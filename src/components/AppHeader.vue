@@ -54,7 +54,7 @@ function closeAll() {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(246, 240, 251, 0.85);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -202,7 +202,7 @@ function closeAll() {
     align-items: stretch;
     gap: 4px;
     padding: 16px 24px 24px;
-    background: #fff;
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-md);
     transform: translateY(-8px);

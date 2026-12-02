@@ -179,20 +179,18 @@ const courseCount = computed(() =>
 <style scoped>
 .plan-page {
   background:
-    radial-gradient(880px 540px at 100% 12%, rgba(99, 102, 241, 0.22), transparent 62%),
-    radial-gradient(760px 480px at -6% 42%, rgba(16, 185, 129, 0.16), transparent 62%),
-    radial-gradient(700px 460px at 55% 100%, rgba(168, 85, 247, 0.18), transparent 62%),
-    linear-gradient(180deg, #eef2ff 0%, #f5f3ff 32%, var(--bg) 100%);
+    linear-gradient(rgba(252, 250, 255, 0.72), rgba(246, 240, 251, 0.86)),
+    url('../picture/2.jpg') center / cover no-repeat;
 }
 
 .page-hero {
   position: relative; overflow: hidden; padding: 32px 0 32px;
-  background: var(--gradient-soft); border-bottom: 1px solid var(--border);
+  background: transparent; border-bottom: 1px solid var(--border);
 }
 .hero-deco {
   position: absolute; inset: 0;
   background:
-    radial-gradient(520px 320px at 8% -10%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(520px 320px at 8% -10%, rgba(139, 92, 246, 0.14), transparent 60%),
     radial-gradient(560px 360px at 95% 0%, rgba(168, 85, 247, 0.12), transparent 60%);
   pointer-events: none;
 }
@@ -205,11 +203,11 @@ const courseCount = computed(() =>
 .body-section { padding-top: 40px; }
 
 .major-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-.major-tab { padding: 9px 20px; font-size: 14px; font-weight: 600; color: var(--text-muted); background: #fff; border: 1px solid var(--border); border-radius: 999px; transition: all 0.15s ease; }
-.major-tab:hover { color: var(--primary); border-color: #c7d2fe; }
+.major-tab { padding: 9px 20px; font-size: 14px; font-weight: 600; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; transition: all 0.15s ease; }
+.major-tab:hover { color: var(--primary); border-color: #d9c6f4; }
 .major-tab.active { color: #fff; background: var(--gradient); border-color: transparent; box-shadow: var(--shadow-md); }
 
-.card { padding: 24px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.card { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
 .card-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; margin-bottom: 14px; }
 .card-title svg { width: 20px; height: 20px; color: var(--primary); }
 
@@ -231,8 +229,8 @@ const courseCount = computed(() =>
   to { transform: scaleX(1); opacity: 1; }
 }
 
-.seg-required { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
-.seg-elective { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.seg-required { background: linear-gradient(90deg, #8b5cf6, #8b5cf6); }
+.seg-elective { background: linear-gradient(90deg, #f0a500, #fbbf24); }
 .seg-practice { background: linear-gradient(90deg, #10b981, #34d399); }
 .credit-legend { display: flex; gap: 28px; flex-wrap: wrap; }
 .legend-item { display: flex; align-items: center; gap: 8px; font-size: 14px; }
@@ -261,17 +259,17 @@ const courseCount = computed(() =>
 }
 
 /* 四种课程类别背景色区分 */
-.module-card.tone-public   { background: #eef2ff; border-color: #c7d2fe; }
-.module-card.tone-major    { background: #f5f3ff; border-color: #ddd6fe; }
-.module-card.tone-elective { background: #fffbeb; border-color: #fde68a; }
+.module-card.tone-public   { background: #f3e8ff; border-color: #d9c6f4; }
+.module-card.tone-major    { background: #f3e8ff; border-color: #ddd6fe; }
+.module-card.tone-elective { background: #fef3c7; border-color: #f8e08e; }
 .module-card.tone-general  { background: #ecfdf5; border-color: #a7f3d0; }
 
-.tone-public   .module-title { color: #4338ca; }
+.tone-public   .module-title { color: #6d28d9; }
 .tone-major    .module-title { color: #6d28d9; }
 .tone-elective .module-title { color: #b45309; }
 .tone-general  .module-title { color: #047857; }
 
-.tone-public   .module-count { color: #4338ca; background: rgba(255, 255, 255, 0.8); }
+.tone-public   .module-count { color: #6d28d9; background: rgba(255, 255, 255, 0.8); }
 .tone-major    .module-count { color: #6d28d9; background: rgba(255, 255, 255, 0.8); }
 .tone-elective .module-count { color: #b45309; background: rgba(255, 255, 255, 0.8); }
 .tone-general  .module-count { color: #047857; background: rgba(255, 255, 255, 0.8); }
